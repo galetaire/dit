@@ -34,7 +34,10 @@ submitter: galetaire
 submission: https://github.com/galetaire/dit
 repo: https://github.com/galetaire/dit
 support: https://github.com/galetaire/dit/issues
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/gallery/1.png
+  - https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/gallery/2.png
+  - https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/gallery/3.png
 releaseNotes: >-
   The Stateless DANE checker now reads the proofs from the site's own
   certificate (as Castell sites can serve them), falling back to a public

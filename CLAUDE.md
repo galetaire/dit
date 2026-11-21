@@ -70,8 +70,9 @@ port 53 (auto fell back to upstream), standalone on 53 after removing it.
    phone, router DNS = Umbrel, 17 Nov 2026). Tailscale DNS: dropped, the
    owner doesn't use Tailscale. The setup guide stays in the app for other
    users, untested.
-6. ~~Add a LICENSE~~ (MIT, done) and gallery screenshots (`gallery: []` in
-   the manifest).
+6. ~~Add a LICENSE~~ (MIT, done) and ~~gallery screenshots~~ (done 21 Nov
+   2026: dit-resolver/gallery/1-3.png, 4028x2475 like Castell's, listed in the
+   manifest as raw GitHub URLs).
 
 ## Roadmap
 
@@ -175,7 +176,13 @@ page (#/dane). See README "Stateless DANE checker (beta)" for the design.
   own certificate; services give HTTP 500 for it. Tested natively on Windows
   (dit-dane.exe, resolver 192.168.1.27:53): Docker Desktop routes container
   HTTPS through Windows' PAC = Dit's own proxy, so containers saw Dit-signed
-  certs (key step rejected them, correctly). Not yet run on the Umbrel.
+  certs (key step rejected them, correctly). On the Umbrel (21 Nov 2026,
+  v0.6.0, 63 roots): belikebill VERIFIED from its own certificate in all 9
+  steps (proofs, Urkel, root, DS, DNSSEC, TLSA, key, live); nathan.woodburn
+  VERIFIED via the service + key. After the owner turned proofs on for the
+  subdomain in Castell, just.belikebill also VERIFIED from its own
+  certificate in all 9 steps (its own TLSA 3 1 1 f65963da…, signed by the
+  belikebill zone; root 1ca1b6e7… from block 355537).
 - Still open: verifying certificate proofs inside the DANE proxy while
   browsing; HIP-17 extension OIDs are still "TBD" in the spec.
 

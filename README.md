@@ -185,7 +185,6 @@ not merged. See `docker/Dockerfile`.
   them itself, so keep it set on Windows.
 - Firefox needs DNS over HTTPS off and Dit's CA in its own store (or, on
   Android, "Use third party CA certificates" in its secret settings).
-- No gallery screenshots yet (`gallery: []` in the manifest).
 
 ## Development
 
