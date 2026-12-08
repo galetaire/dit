@@ -4,7 +4,7 @@ name: Dit
 tagline: Resolve Handshake names on your whole home network
 icon: https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/dit.png
 category: networking
-version: "0.6.0"
+version: "0.6.1"
 port: 4748
 description: >-
   Dit is a DNS resolver for Handshake (HNS) names that runs on your own
@@ -39,10 +39,9 @@ gallery:
   - https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/gallery/2.png
   - https://raw.githubusercontent.com/galetaire/dit/main/dit-resolver/gallery/3.png
 releaseNotes: >-
-  The Stateless DANE checker now reads the proofs from the site's own
-  certificate (as Castell sites can serve them), falling back to a public
-  proof service, and checks that the certificate the site serves matches the
-  proven TLSA record.
+  Clearer errors when testing a name: Dit now says whether hnsd is still
+  syncing or the name's own nameservers failed, instead of always blaming
+  syncing. After a change of nameservers, restarting Dit clears the old ones.
 dependencies: []
 path: ""
 defaultUsername: ""

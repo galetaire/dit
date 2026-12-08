@@ -127,12 +127,25 @@ async function lookup(body) {
   // TLSA records live at _443._tcp.<name>
   const qname = type === 'TLSA' && !name.startsWith('_') ? `_443._tcp.${name}` : name;
   const started = Date.now();
+  let result;
   try {
-    const result = await hnsd.lookup(qname, type);
-    return {name: qname, type, ms: Date.now() - started, ...result};
+    result = await hnsd.lookup(qname, type);
   } catch (e) {
-    throw new UserError(`${e.message} hnsd may still be syncing: check the status above.`);
+    throw new UserError(`${e.message} ${await failureHint()}`);
   }
+  const out = {name: qname, type, ms: Date.now() - started, ...result};
+  if (result.rcode === 'SERVFAIL') out.hint = await failureHint();
+  return out;
+}
+
+// Why a lookup failed: only blame syncing when hnsd really is still syncing.
+async function failureHint() {
+  const s = await hnsd.status().catch(() => null);
+  if (!s || !s.reachable) return 'hnsd is not answering: check the status above.';
+  if (!s.synced) return 'hnsd is still syncing: try again when it is done.';
+  return "hnsd is synced, so the name's own nameservers did not give a valid answer: they may be down, "
+    + 'or its DNSSEC (DS) record may not match their keys. After a change of nameservers, Dit may still '
+    + 'remember the old ones for a few hours; restarting Dit clears that.';
 }
 
 function saveSettings(body) {

@@ -16,7 +16,7 @@ Conventions follow Castell: one image built from `docker/`, a dependency-free
 Node 22 server, `lib/source.js` request-source check, an `X-Dit` header on
 state-changing requests, multi-arch GitHub workflow, image tag = app version.
 
-## State: v0.6.0
+## State: v0.6.1
 
 - `server` service: Node web UI/API that starts and supervises hnsd
   (pinned commit 0cb70e5, checkpoint sync, saved headers). hnsd status comes
@@ -183,6 +183,11 @@ page (#/dane). See README "Stateless DANE checker (beta)" for the design.
   subdomain in Castell, just.belikebill also VERIFIED from its own
   certificate in all 9 steps (its own TLSA 3 1 1 f65963da…, signed by the
   belikebill zone; root 1ca1b6e7… from block 355537).
+- v0.6.1 (8 Dec 2026): lookup errors name the real cause (hnsd not
+  answering / syncing / synced but the name's nameservers failed). Found with
+  galetaire after a transfer: new NS a.ns.yeil.org + DS 2797 were correct,
+  but hnsd's unbound kept the old dead NS (ns1.galetaire 44.231.6.183,
+  referral TTL ~6 h); SERVFAIL even with CD. Restarting Dit clears it.
 - Still open: verifying certificate proofs inside the DANE proxy while
   browsing; HIP-17 extension OIDs are still "TBD" in the spec.
 

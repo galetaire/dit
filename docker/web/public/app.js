@@ -263,7 +263,7 @@ function renderLookup(result) {
 
   if (!result.answers.length) {
     const reason = result.rcode === 'NXDOMAIN' ? 'This name does not exist.'
-      : result.rcode === 'SERVFAIL' ? 'The resolver could not get a valid answer. If hnsd is still syncing, try again when it is done.'
+      : result.rcode === 'SERVFAIL' ? `The resolver could not get a valid answer. ${result.hint || ''}`.trim()
       : `No ${result.type} records for ${result.name}.`;
     box.append(el('p', reason, 'note inline'));
     return;
